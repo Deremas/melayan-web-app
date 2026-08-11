@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "design-engineer": {
+      "source": "farming-labs/design-eng-skills",
+      "sourceType": "github",
+      "skillPath": "design-engineer/SKILL.md",
+      "computedHash": "044f5ecbd414a99b755047b5bc92fad42cad158eed8a472d8b0a2730cb8cdd35"
+    }
+  }
+}

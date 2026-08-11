@@ -1,0 +1,68 @@
+# NOVA / MELAYAN WEBSITE — CODEX PROJECT RULES
+
+## Project
+
+Build a premium umbrella corporate website for several related businesses.
+
+This is NOT only a Nova Water website. Visitors must be able to select the business they are interested in.
+
+## Required Stack
+
+- Next.js App Router
+- TypeScript
+- NO `src` directory
+- Server Components / SSR by default
+- Tailwind CSS
+- shadcn/ui
+- lucide-react
+- PostgreSQL with `pg`
+- Zod
+- React Hook Form where useful
+
+Do not introduce an ORM unless explicitly requested.
+
+## Folder Rule
+
+Never create a `/src` directory. Use `app/`, `components/`, `lib/`, `db/`, `types/`, and `public/`.
+
+## Rendering
+
+Use Server Components by default. Primary public content must be server-rendered. Use Client Components only for genuine browser interaction. Do not fetch basic page content through `useEffect`.
+
+## UI
+
+Always use the installed `design-engineer` skill for major UI work.
+
+Design direction: premium corporate, manufacturing, editorial, modern, trustworthy, visual, responsive, photography-led, sophisticated but not flashy.
+
+Avoid generic SaaS UI, excessive cards or rounded corners, excessive gradients, pervasive glassmorphism, random animations, unusably large decorative headings, repetitive layouts, and template-looking corporate design.
+
+## Mobile
+
+Mobile is first-class. Test at 320px, 375px, 390px, 430px, 768px, 1024px, and 1440px. Prevent horizontal overflow and make navigation, forms, galleries, CTAs, menus, and images touch-friendly.
+
+## Content Integrity
+
+Never invent licenses, certifications, phone numbers, company history, production processes, product specifications, addresses, production claims, or water-quality claims. Keep unknown information unpublished and configurable.
+
+The official documents currently use `MELAYAN MANUFACTURING BUSINESS PLC`. Company display and legal names must remain CMS-editable.
+
+Do not publish the claims “First to introduce 5L, 7L and 10L packaging sizes to Ethiopia” or “Largest manufacturer of jar water in Ethiopia” as verified. Store them only as draft claims requiring approval.
+
+## Website / ERP Boundary
+
+The public website must not access the Nova ERP database directly. Future integration must use authenticated APIs.
+
+## Code Quality
+
+- Strict TypeScript
+- Zod server validation
+- Reusable components; no giant page components or duplicated business templates
+- Accessibility and semantic HTML
+- Loading, error, and empty states
+- Responsive images and proper metadata
+- Idempotent public submissions
+
+## Definition of Done
+
+Before public UI completion, run lint, TypeScript checks, and a production build; inspect mobile, tablet, and desktop; check keyboard navigation, focus states, image crops, overflow, loading/error states, and reduced-motion behavior.
