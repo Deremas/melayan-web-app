@@ -19,6 +19,7 @@ import {
   formObject,
   initialLeadActionState,
   interests,
+  MAX_MESSAGE_CHARS,
   quoteSchema,
 } from "@/lib/validation/leads";
 
@@ -154,6 +155,7 @@ function Textarea({
   errors,
   rows = 5,
   help,
+  maxLength,
 }: {
   name: string;
   label: string;
@@ -161,6 +163,7 @@ function Textarea({
   errors: Errors;
   rows?: number;
   help?: string;
+  maxLength?: number;
 }) {
   const error = errors[name]?.[0];
   return (
@@ -177,6 +180,7 @@ function Textarea({
         name={name}
         required={required}
         rows={rows}
+        maxLength={maxLength}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
         className={`${inputClass} resize-y`}
@@ -409,6 +413,8 @@ export function PublicLeadForm({
                 : "Requirements"
           }
           required
+          maxLength={MAX_MESSAGE_CHARS}
+          help={`Maximum ${MAX_MESSAGE_CHARS.toLocaleString()} characters.`}
           errors={errors}
         />
         <div className="sm:col-span-2">

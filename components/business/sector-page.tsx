@@ -47,7 +47,7 @@ export function SectorPage({ content }: { content: SectorPageContent }) {
                 Business profile
               </p>
               <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
-                A clear path into {content.shortName.toLowerCase()}.
+                A clear path into {content.name.toLowerCase()}.
               </h2>
             </div>
             <div className="lg:col-span-7">

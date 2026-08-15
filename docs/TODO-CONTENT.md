@@ -21,4 +21,4 @@
 - [ ] Transportation and distribution information
 - [ ] Recycling information and confirmed legal-company relationship
 
-Missing content must not block architecture work. Keep its CMS field available and its public section disabled; do not invent replacements.
+Missing content must not block architecture work. Keep its content module field available and its public section disabled; do not invent replacements.

@@ -3,8 +3,9 @@ import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { SiteBreadcrumbs } from "@/components/navigation/site-breadcrumbs";
 import { CtaLink } from "@/components/ui/cta-link";
-import type { InteriorPageHero } from "@/lib/content/public-pages";
 import type { BusinessAccent } from "@/lib/content/homepage";
+import { isProductDisplayImage } from "@/lib/content/media";
+import type { InteriorPageHero } from "@/lib/content/public-pages";
 import { cn } from "@/lib/utils";
 
 const accentBackgrounds: Record<BusinessAccent | "brand", string> = {
@@ -21,7 +22,7 @@ export function BusinessPageHero({
   currentPage: string;
   accent?: BusinessAccent | "brand";
 }) {
-  const isProductDisplayImage = hero.image.includes("/images/images/nova-jars.png");
+  const productDisplay = isProductDisplayImage(hero.image);
 
   return (
     <section className={cn("border-b border-border text-brand-foreground selection:bg-white selection:text-brand", accentBackgrounds[accent])}>
@@ -40,7 +41,7 @@ export function BusinessPageHero({
               </div>
             </div>
           </div>
-          <div className={cn("relative overflow-hidden border-t border-white/15 xl:col-span-6 xl:min-h-full xl:border-l xl:border-t-0", isProductDisplayImage ? "min-h-[20rem] bg-white sm:min-h-[28rem]" : "min-h-[24rem] sm:min-h-[32rem]")}>
+          <div className={cn("relative overflow-hidden border-t border-white/15 xl:col-span-6 xl:min-h-full xl:border-l xl:border-t-0", productDisplay ? "min-h-[22rem] bg-white sm:min-h-[30rem]" : "min-h-[24rem] sm:min-h-[32rem]")}>
             <Image
               src={hero.image}
               alt={hero.imageAlt}
@@ -48,10 +49,10 @@ export function BusinessPageHero({
               loading="eager"
               fetchPriority="high"
               sizes="(max-width: 1279px) 100vw, 50vw"
-              className={cn(isProductDisplayImage ? "object-contain p-5 sm:p-8 xl:p-10" : "object-cover")}
+              className={cn(productDisplay ? "object-contain p-8 sm:p-12 xl:p-14" : "object-cover")}
               unoptimized
             />
-            {!isProductDisplayImage ? <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/5" /> : null}
+            {!productDisplay ? <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/5" /> : null}
           </div>
         </div>
       </Container>

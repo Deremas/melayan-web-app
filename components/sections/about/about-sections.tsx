@@ -30,7 +30,7 @@ export function OwnerMessage({ message }: { message: string }) {
         <div className="grid gap-8 lg:grid-cols-[auto_1fr] lg:gap-12">
           <div className="grid size-14 place-items-center border border-border-strong text-brand"><Quote aria-hidden="true" className="size-6" strokeWidth={1.5} /></div>
           <figure>
-            <blockquote className="max-w-5xl text-3xl font-medium leading-[1.22] tracking-[-0.035em] text-balance sm:text-4xl lg:text-5xl">
+            <blockquote className="max-w-4xl text-xl font-medium leading-8 tracking-[-0.02em] text-pretty sm:text-2xl sm:leading-9 lg:text-[1.75rem] lg:leading-10">
               &ldquo;{message}&rdquo;
             </blockquote>
             <figcaption className="mt-8 border-l-2 border-brand pl-4">
@@ -83,7 +83,7 @@ export function FacilityFeature() {
       <Container>
         <div className="grid overflow-hidden border border-border lg:grid-cols-12">
           <div className="relative min-h-[25rem] bg-brand lg:col-span-7 lg:min-h-[38rem]">
-            <Image src="/images/nova/nova-water-warehouse-abundance.webp" alt="Finished water jars arranged in an orderly warehouse" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
+            <Image src="/images/images/Jars-in-warehouse.png" alt="Finished water jars arranged in an orderly warehouse" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" unoptimized />
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
           </div>
           <div className="flex flex-col justify-between bg-brand p-7 text-white sm:p-10 lg:col-span-5 lg:p-12">

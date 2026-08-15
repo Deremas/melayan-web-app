@@ -24,7 +24,7 @@ export const homepageContentSchema = z.object({
       accent: z.enum(["water", "agro", "industry", "real-estate", "transport", "recycling"]),
       image: z.string().trim().startsWith("/").optional(),
       imageAlt: z.string().trim().min(1).optional(),
-      contactOnly: z.boolean().optional(),
+      publicationNote: z.string().trim().min(1).optional(),
     }),
   ),
   introduction: z.object({

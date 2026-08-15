@@ -18,7 +18,6 @@ export function FeaturedProducts({ products }: { products: HomepageContent["prod
                 <span className="font-mono text-[0.62rem] text-text-muted">{String(index + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="block text-lg font-semibold tracking-tight sm:text-xl">{product.name}</span>
-                  <span className="mt-1 block text-xs uppercase tracking-[0.12em] text-text-muted">{product.category}</span>
                 </span>
                 <span className="grid size-10 place-items-center border border-border text-brand transition-colors group-hover:border-brand group-hover:bg-brand group-hover:text-white">
                   <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" />

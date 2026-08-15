@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Recycle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import type { BusinessAccent, HomepageBusiness } from "@/lib/content/homepage";
+import { isProductDisplayImage } from "@/lib/content/media";
 import { cn } from "@/lib/utils";
 
 const accentClasses: Record<BusinessAccent, string> = {
@@ -66,11 +67,14 @@ function BusinessTile({
   business: HomepageBusiness;
   className?: string;
 }) {
+  const productDisplay = Boolean(business.image && isProductDisplayImage(business.image));
+
   return (
     <Link
-      href={business.contactOnly ? "/contact" : business.href}
+      href={business.publicationNote ? "/contact" : business.href}
       className={cn(
-        "group relative isolate flex min-h-0 flex-col justify-end overflow-hidden bg-brand p-5 text-white focus-visible:z-10 sm:p-6",
+        "group relative isolate flex min-h-0 flex-col justify-end overflow-hidden p-5 focus-visible:z-10 sm:p-6",
+        productDisplay ? "bg-white text-brand" : "bg-brand text-white",
         className,
       )}
     >
@@ -80,27 +84,47 @@ function BusinessTile({
           alt={business.imageAlt ?? ""}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 55vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+          className={cn(
+            "transition-transform duration-500 ease-out group-hover:scale-[1.025]",
+            productDisplay
+              ? "object-contain object-center p-6 sm:p-8 lg:p-10"
+              : "object-cover",
+          )}
+          unoptimized
         />
       ) : (
-        <div className="absolute inset-0 grid place-items-center bg-recycling">
-          <Recycle aria-hidden="true" className="size-24 text-white/18" strokeWidth={1} />
-        </div>
+        <div className={cn("absolute inset-0", accentClasses[business.accent])} />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/24 to-black/5" />
-      <span className={cn("absolute inset-x-0 top-0 h-1", accentClasses[business.accent])} />
+      {productDisplay ? (
+        <div className="absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-white via-white/92 to-transparent" />
+      ) : (
+        <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/24 to-black/5" />
+      )}
+      {business.image && !productDisplay ? (
+        <span className={cn("absolute inset-x-0 top-0 h-1", accentClasses[business.accent])} />
+      ) : null}
 
       <div className="relative">
-        <div className="flex items-center justify-between gap-4">
-          <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/62">
-            {business.shortName}
-          </p>
-          <ArrowUpRight aria-hidden="true" className="size-5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <div className="flex items-start justify-end">
+          <ArrowUpRight
+            aria-hidden="true"
+            className={cn(
+              "size-5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+              productDisplay ? "text-brand" : "text-white",
+            )}
+          />
         </div>
         <h3 className="mt-2 max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">
           {business.name}
         </h3>
-        <p className="mt-3 max-w-lg text-sm leading-6 text-white/72">{business.description}</p>
+        <p
+          className={cn(
+            "mt-3 max-w-lg text-sm leading-6",
+            productDisplay ? "text-text-secondary" : "text-white/72",
+          )}
+        >
+          {business.description}
+        </p>
       </div>
     </Link>
   );

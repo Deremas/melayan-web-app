@@ -4,14 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local db/migrate.mjs",
-    "db:seed": "node --env-file-if-exists=.env --env-file-if-exists=.env.local db/seed.mjs",
-    "db:check": "node scripts/database-schema-check.mjs",
-    "notifications:process": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/process-notifications.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -20,7 +16,6 @@
     "clsx": "^2.1.1",
     "lucide-react": "^0.539.0",
     "next": "16.3.0",
-    "pg": "^8.16.3",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-hook-form": "^7.62.0",
@@ -32,7 +27,6 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
-    "@types/pg": "^8.15.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

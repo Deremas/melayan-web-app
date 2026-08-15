@@ -39,7 +39,7 @@ const businessSchema = z.object({
   accent: z.enum(["water", "agro", "industry", "real-estate", "transport", "recycling"]),
   image: z.string().startsWith("/").optional(),
   imageAlt: z.string().min(1).optional(),
-  contactOnly: z.boolean().optional(),
+  publicationNote: z.string().min(1).optional(),
 });
 
 export const aboutPageContentSchema = z.object({

@@ -15,19 +15,23 @@ This is NOT only a Nova Water website. Visitors must be able to select the busin
 - Tailwind CSS
 - shadcn/ui
 - lucide-react
-- PostgreSQL with `pg`
 - Zod
 - React Hook Form where useful
+- Email delivery (Resend) for public form submissions
 
-Do not introduce an ORM unless explicitly requested.
+Do not introduce an ORM or database unless explicitly requested.
 
 ## Folder Rule
 
-Never create a `/src` directory. Use `app/`, `components/`, `lib/`, `db/`, `types/`, and `public/`.
+Never create a `/src` directory. Use `app/`, `components/`, `lib/`, `types/`, and `public/`.
 
 ## Rendering
 
 Use Server Components by default. Primary public content must be server-rendered. Use Client Components only for genuine browser interaction. Do not fetch basic page content through `useEffect`.
+
+## Content
+
+Public page copy and catalogues live in typed modules under `lib/content/`. Keep unpublished business profiles and unverified claims out of the public site.
 
 ## UI
 
@@ -45,7 +49,7 @@ Mobile is first-class. Test at 320px, 375px, 390px, 430px, 768px, 1024px, and 14
 
 Never invent licenses, certifications, phone numbers, company history, production processes, product specifications, addresses, production claims, or water-quality claims. Keep unknown information unpublished and configurable.
 
-The official documents currently use `MELAYAN MANUFACTURING PLC`. Company display and legal names must remain CMS-editable.
+The official documents currently use `MELAYAN MANUFACTURING PLC`. Company display and legal names must remain editable in `lib/content`.
 
 Do not publish the claims “First to introduce 5L, 7L and 10L packaging sizes to Ethiopia” or “Largest manufacturer of jar water in Ethiopia” as verified. Store them only as draft claims requiring approval.
 
@@ -61,7 +65,7 @@ The public website must not access the Nova ERP database directly. Future integr
 - Accessibility and semantic HTML
 - Loading, error, and empty states
 - Responsive images and proper metadata
-- Idempotent public submissions
+- Idempotent public submissions via Resend idempotency keys
 
 ## Definition of Done
 

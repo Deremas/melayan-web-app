@@ -19,7 +19,7 @@ export function NovaFeature() {
             </div>
           </div>
           <div className="relative min-h-[27rem] overflow-hidden border border-white/25 sm:min-h-[35rem] lg:col-span-7">
-            <Image src="/images/nova/nova-water-home-use.webp" alt="Nova Water jar in a home setting with a glass of water" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
+            <Image src="/images/images/jar-in-home.png" alt="Nova Water jar in a home setting with a glass of water" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" unoptimized />
           </div>
         </div>
       </Container>

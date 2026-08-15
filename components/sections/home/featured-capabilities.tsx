@@ -19,7 +19,7 @@ export function FeaturedCapabilities() {
         <SectionHeading eyebrow="Connected capabilities" title="From production to market." description="Production, packaging, distribution, and commercial support connect across the group." />
         <div className="mt-10 grid overflow-hidden border border-border bg-border lg:grid-cols-[1.15fr_1fr]">
           <div className="relative min-h-[23rem] overflow-hidden bg-brand lg:min-h-[38rem]">
-            <Image src="/images/nova/nova-water-dispatch.webp" alt="Workers loading Nova Water jars for dispatch" fill sizes="(max-width: 1024px) 100vw, 54vw" className="object-cover" />
+            <Image src="/images/images/jar-dispatch.png" alt="Nova Water jars prepared for dispatch" fill sizes="(max-width: 1024px) 100vw, 54vw" className="object-cover" unoptimized />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
           </div>
           <div className="grid gap-px bg-border">

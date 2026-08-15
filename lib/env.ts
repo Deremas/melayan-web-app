@@ -1,12 +1,11 @@
 import { z } from "zod";
 
 const serverEnvSchema = z.object({
-  DATABASE_URL: z.string().url().optional(),
-  DATABASE_SSL: z.enum(["true", "false"]).default("false"),
-  DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(20).default(2),
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
+  RESEND_API_KEY: z.string().min(1).optional(),
+  LEAD_EMAIL_FROM: z.string().min(1).optional(),
 });
 
 const publicEnvSchema = z.object({
@@ -14,10 +13,9 @@ const publicEnvSchema = z.object({
 });
 
 export const env = serverEnvSchema.parse({
-  DATABASE_URL: process.env.DATABASE_URL,
-  DATABASE_SSL: process.env.DATABASE_SSL,
-  DATABASE_POOL_MAX: process.env.DATABASE_POOL_MAX,
   NODE_ENV: process.env.NODE_ENV,
+  RESEND_API_KEY: process.env.RESEND_API_KEY,
+  LEAD_EMAIL_FROM: process.env.LEAD_EMAIL_FROM,
 });
 
 export const publicEnv = publicEnvSchema.parse({

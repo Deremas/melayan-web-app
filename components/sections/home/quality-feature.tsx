@@ -17,7 +17,7 @@ export function QualityFeature() {
       <Container>
         <div className="grid items-stretch lg:grid-cols-12">
           <div className="relative min-h-[26rem] overflow-hidden bg-brand lg:col-span-7 lg:min-h-[43rem]">
-            <Image src="/images/nova/nova-water-quality-lab.webp" alt="Quality technician testing water samples in a laboratory" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
+            <Image src="/images/images/nova-qc-test.png" alt="Water quality testing station with meters and clear samples" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" unoptimized />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
           </div>
           <div className="bg-brand p-7 text-brand-foreground sm:p-10 lg:col-span-5 lg:p-12">

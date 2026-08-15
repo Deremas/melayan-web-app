@@ -2,14 +2,10 @@
 
 Contact, quote, corporate-supply, and agent forms submit through Server Actions using POST semantics. Zod validates every submission on the server, and personal values never appear in route query parameters.
 
-Each accepted submission is written transactionally to the generic `leads` table, its typed detail table, and an EMAIL delivery record. Submission keys make retries idempotent.
+Accepted submissions are emailed immediately through Resend. Each form provides a `submissionKey` UUID that becomes the Resend idempotency key, so retries do not create duplicate notifications.
 
-All notifications are addressed to Ayub at `Ayubgwg@gmail.com`. Production delivery requires `RESEND_API_KEY` and a verified `LEAD_EMAIL_FROM`. `LEAD_NOTIFICATION_EMAIL` may be set explicitly but defaults to Ayub’s address.
+All notifications are addressed to Ayub at `Ayubgwg@gmail.com`. Production delivery requires `RESEND_API_KEY` and a verified `LEAD_EMAIL_FROM`.
 
-Email failure does not discard the enquiry. The delivery remains retryable with:
-
-```bash
-npm run notifications:process
-```
+If email delivery fails, the form returns an error and asks the visitor to try again or email Ayub directly. There is no website database queue for retries.
 
 Leads remain website enquiries. No submission automatically creates an ERP customer, agent, order, or operational record.

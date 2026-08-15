@@ -7,13 +7,12 @@ A public showcase website for Melayan Manufacturing PLC, Melex PLC, and Bonanza 
 - Server-rendered public pages built with Next.js App Router and strict TypeScript
 - Business discovery and publication-gated business detail pages
 - Nova Water and agro-processing product catalogue and product details
-- About, quality, sustainability, news, legal-document, and contact content
+- About, quality, news, legal-document, and contact content
 - Contact, quote, corporate-supply, and agent forms validated with Zod
-- PostgreSQL persistence with idempotent form submissions
-- Email notifications sent to Ayub at `Ayubgwg@gmail.com`
+- Email delivery to Ayub at `Ayubgwg@gmail.com` via Resend
 - Responsive navigation, loaders, empty/error states, structured metadata, sitemap, and robots
 
-There is no public or private Admin interface. Content changes are made through the versioned PostgreSQL migrations/seeds and the typed public read models.
+There is no Admin interface and no website database. Content changes are made in typed modules under `lib/content/`.
 
 ## Stack
 
@@ -23,8 +22,8 @@ There is no public or private Admin interface. Content changes are made through 
 - Tailwind CSS
 - shadcn/ui and Base UI primitives
 - lucide-react
-- PostgreSQL through `pg`
 - Zod
+- Resend for enquiry email delivery
 
 ## Local setup
 
@@ -34,23 +33,13 @@ There is no public or private Admin interface. Content changes are made through 
    npm install
    ```
 
-2. Copy `.env.example` to `.env` and configure PostgreSQL:
+2. Copy `.env.example` to `.env`:
 
    ```env
-   DATABASE_URL=postgresql://postgres:postgres@localhost:5432/melayan_website
-   DATABASE_SSL=false
-   DATABASE_POOL_MAX=2
    NEXT_PUBLIC_SITE_URL=http://localhost:3000
    ```
 
-3. Prepare the database:
-
-   ```bash
-   npm run db:migrate
-   npm run db:seed
-   ```
-
-4. Start development:
+3. Start development:
 
    ```bash
    npm run dev
@@ -58,24 +47,14 @@ There is no public or private Admin interface. Content changes are made through 
 
 ## Email delivery
 
-All public forms persist their submission before email delivery is attempted. The recipient defaults to Ayub:
-
-```env
-LEAD_NOTIFICATION_EMAIL=Ayubgwg@gmail.com
-```
-
-Production email delivery also requires a Resend API key and a verified sender:
+Public forms send enquiry details by email. Production delivery requires:
 
 ```env
 RESEND_API_KEY=re_...
 LEAD_EMAIL_FROM=Melayan Website <website@your-verified-domain.com>
 ```
 
-If email delivery is temporarily unavailable, the lead remains stored in PostgreSQL. Retry due email deliveries with:
-
-```bash
-npm run notifications:process
-```
+All public form notifications are addressed to Ayub at `Ayubgwg@gmail.com`. Resubmissions with the same `submissionKey` reuse Resend’s idempotency key.
 
 ## Public routes
 
@@ -88,9 +67,7 @@ npm run notifications:process
 - `/products`
 - `/products/[slug]`
 - `/quality`
-- `/sustainability`
 - `/news`
-- `/news/[slug]`
 - `/contact`
 - `/get-a-quote`
 - `/corporate-supply`
@@ -103,15 +80,13 @@ Business routes without approved content remain unavailable rather than displayi
 ```text
 app/                 Next.js routes, layouts, actions, metadata
 components/          Public UI and shared interaction components
-lib/content/         Typed development fallback content
-lib/queries/         Server-only PostgreSQL public read models
-lib/leads/           Lead persistence
-lib/services/        Email notification delivery
+lib/content/         Typed public content source of truth
+lib/queries/         Thin content accessors used by pages
+lib/leads/           Email-only enquiry delivery
+lib/services/        Resend email integration
 lib/validation/      Zod schemas
-db/migrations/       Ordered immutable schema/content migrations
-db/seeds/            Idempotent verified seed content
 public/              Optimized public assets
-scripts/             QA, database, SEO, and notification tools
+scripts/             QA and visual tools
 docs/                Architecture and content documentation
 ```
 
