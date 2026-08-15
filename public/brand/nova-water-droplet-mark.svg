@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Nova Water droplet mark</title>
+  <rect width="256" height="256" rx="48" fill="#ffffff"/>
+  <path d="M124 34c-23 34-47 64-47 97 0 29 21 51 47 51s47-22 47-51c0-33-24-63-47-97Z" fill="#1f4ea1"/>
+  <path d="M62 84c-15 23-30 42-30 63 0 19 14 34 30 34s30-15 30-34c0-21-15-40-30-63Z" fill="#322b80"/>
+  <path d="M194 84c-15 23-30 42-30 63 0 19 14 34 30 34s30-15 30-34c0-21-15-40-30-63Z" fill="#2fa8e1"/>
+</svg>

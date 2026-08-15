@@ -1,13 +1,17 @@
 # Database
 
-PostgreSQL is accessed directly with `pg`; no ORM is used. All public input must use parameterized queries and server-side Zod validation.
+PostgreSQL is accessed directly through `pg`; no ORM is used. Queries are parameterized and public submissions are validated with Zod on the server.
 
-Ordered `.sql` files live in `db/migrations`. Run them with `npm run db:migrate`. The runner records applied filenames in `schema_migrations` and applies each pending file transactionally. `0000_extensions.sql` enables `pgcrypto` for database-generated UUIDs.
+## Commands
 
-Environment variables:
+- `npm run db:migrate`: apply pending ordered migrations
+- `npm run db:seed`: apply idempotent verified seed files
+- `npm run db:check`: verify required schema and seed contracts
 
-- `DATABASE_URL`: website PostgreSQL connection string; required for database operations
-- `DATABASE_SSL`: `true` for providers requiring TLS, otherwise `false`
-- `NEXT_PUBLIC_SITE_URL`: canonical public origin
+Migrations are immutable once applied. Corrective changes use a new ordered migration. Seeds use stable identifiers and conflict handling so they can run repeatedly.
 
-The complete domain schema and verified seed data are Phase 3 work.
+The active public groups are organization, content, catalogue, editorial configuration, and engagement. Historical identity/governance tables created by earlier migrations are not used by the application and no Admin runtime is shipped.
+
+Public forms write a generic lead, the corresponding contact/quote/agent detail, and one EMAIL delivery record in a transaction. Submission keys prevent duplicate creation. Delivery failure never discards the stored enquiry.
+
+The website database remains separate from Nova ERP. Any future integration must use an authenticated API.

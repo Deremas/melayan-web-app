@@ -14,7 +14,8 @@ function createPool() {
   return new Pool({
     connectionString: env.DATABASE_URL,
     ssl: env.DATABASE_SSL === "true" ? { rejectUnauthorized: false } : false,
-    max: 10,
+    max: env.DATABASE_POOL_MAX,
+    connectionTimeoutMillis: 15_000,
     idleTimeoutMillis: 30_000,
   });
 }

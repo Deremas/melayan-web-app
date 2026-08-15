@@ -1,36 +1,138 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Melayan Corporate Website
 
-## Getting Started
+A public showcase website for Melayan Manufacturing PLC, Melex PLC, and Bonanza Construction, Industry & Transport PLC. The site presents their approved businesses, products, corporate records, and enquiry paths in one focused public experience.
 
-First, run the development server:
+## What the website includes
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Server-rendered public pages built with Next.js App Router and strict TypeScript
+- Business discovery and publication-gated business detail pages
+- Nova Water and agro-processing product catalogue and product details
+- About, quality, sustainability, news, legal-document, and contact content
+- Contact, quote, corporate-supply, and agent forms validated with Zod
+- PostgreSQL persistence with idempotent form submissions
+- Email notifications sent to Ayub at `Ayubgwg@gmail.com`
+- Responsive navigation, loaders, empty/error states, structured metadata, sitemap, and robots
+
+There is no public or private Admin interface. Content changes are made through the versioned PostgreSQL migrations/seeds and the typed public read models.
+
+## Stack
+
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS
+- shadcn/ui and Base UI primitives
+- lucide-react
+- PostgreSQL through `pg`
+- Zod
+
+## Local setup
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Copy `.env.example` to `.env` and configure PostgreSQL:
+
+   ```env
+   DATABASE_URL=postgresql://postgres:postgres@localhost:5432/melayan_website
+   DATABASE_SSL=false
+   DATABASE_POOL_MAX=2
+   NEXT_PUBLIC_SITE_URL=http://localhost:3000
+   ```
+
+3. Prepare the database:
+
+   ```bash
+   npm run db:migrate
+   npm run db:seed
+   ```
+
+4. Start development:
+
+   ```bash
+   npm run dev
+   ```
+
+## Email delivery
+
+All public forms persist their submission before email delivery is attempted. The recipient defaults to Ayub:
+
+```env
+LEAD_NOTIFICATION_EMAIL=Ayubgwg@gmail.com
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production email delivery also requires a Resend API key and a verified sender:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+RESEND_API_KEY=re_...
+LEAD_EMAIL_FROM=Melayan Website <website@your-verified-domain.com>
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+If email delivery is temporarily unavailable, the lead remains stored in PostgreSQL. Retry due email deliveries with:
 
-## Learn More
+```bash
+npm run notifications:process
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Public routes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/`
+- `/about`
+- `/businesses`
+- `/businesses/water-beverages`
+- `/businesses/water-beverages/nova-water`
+- `/businesses/agro-processing`
+- `/products`
+- `/products/[slug]`
+- `/quality`
+- `/sustainability`
+- `/news`
+- `/news/[slug]`
+- `/contact`
+- `/get-a-quote`
+- `/corporate-supply`
+- `/become-an-agent`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Business routes without approved content remain unavailable rather than displaying invented information.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+app/                 Next.js routes, layouts, actions, metadata
+components/          Public UI and shared interaction components
+lib/content/         Typed development fallback content
+lib/queries/         Server-only PostgreSQL public read models
+lib/leads/           Lead persistence
+lib/services/        Email notification delivery
+lib/validation/      Zod schemas
+db/migrations/       Ordered immutable schema/content migrations
+db/seeds/            Idempotent verified seed content
+public/              Optimized public assets
+scripts/             QA, database, SEO, and notification tools
+docs/                Architecture and content documentation
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Validation
+
+Run before release:
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+Responsive QA targets are 320, 375, 390, 430, 768, 1024, and 1440 pixels. Public content must never expose drafts, internal notes, unsupported claims, or personal submission values in URLs.
+
+## Content rules
+
+- Publish only supplied or verified facts.
+- Keep optional sections hidden when approved content is absent.
+- Do not invent specifications, certifications, capacities, locations, projects, or environmental claims.
+- Keep Melayan website data separate from Nova ERP data.
+- Use a maximum of five essential photographic assets until final company photography is supplied.
+
+See [docs/CONTENT.md](docs/CONTENT.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/TODO-CONTENT.md](docs/TODO-CONTENT.md) for the current content boundary.

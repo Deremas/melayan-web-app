@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" role="img" aria-labelledby="title description">
+  <title id="title">Nova Water sample jar sticker</title>
+  <desc id="description">Review artwork for a Nova Water jar label. This is not final print artwork.</desc>
+  <defs>
+    <linearGradient id="band" x1="0" x2="1">
+      <stop stop-color="#322b80"/>
+      <stop offset=".54" stop-color="#1f4ea1"/>
+      <stop offset="1" stop-color="#2fa8e1"/>
+    </linearGradient>
+    <pattern id="waves" width="160" height="80" patternUnits="userSpaceOnUse">
+      <path d="M-20 66C20 24 60 24 100 66s80 42 120 0" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="7"/>
+    </pattern>
+  </defs>
+  <rect x="8" y="8" width="1384" height="504" rx="28" fill="#fff" stroke="#1f4ea1" stroke-width="16"/>
+  <rect x="24" y="24" width="1352" height="100" rx="12" fill="url(#band)"/>
+  <rect x="24" y="396" width="1352" height="100" rx="12" fill="url(#band)"/>
+  <rect x="24" y="24" width="1352" height="472" rx="12" fill="url(#waves)"/>
+  <g transform="translate(94 156)">
+    <path d="M105 0C72 48 39 90 39 136c0 41 29 72 66 72s66-31 66-72C171 90 138 48 105 0Z" fill="#1f4ea1"/>
+    <path d="M24 64C9 87-6 107-6 127c0 19 14 34 30 34s30-15 30-34c0-20-15-40-30-63Z" fill="#322b80"/>
+    <path d="M186 64c-15 23-30 43-30 63 0 19 14 34 30 34s30-15 30-34c0-20-15-40-30-63Z" fill="#2fa8e1"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#14211c">
+    <text x="365" y="232" font-size="90" font-weight="800" letter-spacing="4">NOVA WATER</text>
+    <text x="370" y="290" font-size="34" font-weight="700" fill="#1f4ea1" letter-spacing="3">NATURAL PURIFIED WATER</text>
+    <text x="370" y="346" font-size="24" fill="#42554d">Original taste · No flavor · No preservatives · No additives</text>
+    <text x="1136" y="290" font-size="72" font-weight="800" fill="#322b80">20 L</text>
+    <text x="62" y="82" font-size="24" font-weight="700" fill="#fff" letter-spacing="3">MELAYAN MANUFACTURING PLC</text>
+    <text x="64" y="457" font-size="22" fill="#fff">Sebeta, Oromia, Ethiopia</text>
+    <text x="536" y="457" font-size="22" fill="#fff">+251 96 567 575</text>
+    <text x="1050" y="457" font-size="19" font-weight="700" fill="#fff" letter-spacing="2">SAMPLE FOR REVIEW</text>
+  </g>
+</svg>
