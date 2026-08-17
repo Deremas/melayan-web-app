@@ -3,6 +3,7 @@ const nextConfig = {
   experimental: {
     webpackMemoryOptimizations: true,
   },
+
   output: "standalone",
 };
 
