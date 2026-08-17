@@ -9,7 +9,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { JsonLd } from "@/components/seo/json-ld";
-import { publicEnv } from "@/lib/env";
+import { absoluteUrl } from "@/lib/site";
 
 type BreadcrumbEntry = {
   label: string;
@@ -25,7 +25,7 @@ export function SiteBreadcrumbs({ items, currentPath }: { items: BreadcrumbEntry
       "@type": "ListItem",
       position: index + 1,
       name: item.label,
-      item: new URL(item.href!, publicEnv.NEXT_PUBLIC_SITE_URL).toString(),
+      item: absoluteUrl(item.href!),
     })),
   } : null;
   return (

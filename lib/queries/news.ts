@@ -15,7 +15,11 @@ export type NewsPost = {
   noIndex?: boolean;
 };
 
-/** News remains empty until approved articles are added to static content. */
+/** News remains empty until approved articles are added to static content.
+ *  Article routes live at app/(site)/news/[slug]. Static export requires at
+ *  least one generated slug, so the route uses a noindexed placeholder until
+ *  getPublishedNews() returns real posts.
+ */
 export async function getPublishedNews(): Promise<NewsPost[]> {
   return [];
 }

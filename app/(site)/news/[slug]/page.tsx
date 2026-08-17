@@ -7,10 +7,21 @@ import { NewsBody } from "@/components/news/news-body";
 import { SiteBreadcrumbs } from "@/components/navigation/site-breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { createPublicMetadata, getNewsMetadata } from "@/lib/queries/metadata";
-import { getPublishedNewsPost } from "@/lib/queries/news";
+import { getPublishedNews, getPublishedNewsPost } from "@/lib/queries/news";
 import { articleStructuredData } from "@/lib/queries/seo";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const posts = await getPublishedNews();
+  if (posts.length > 0) {
+    return posts.map((post) => ({ slug: post.slug }));
+  }
+  // Static export cannot emit a dynamic route with zero params. This
+  // placeholder is unlinked, noindexed, and renders not-found until
+  // approved articles exist.
+  return [{ slug: "_" }];
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const post = await getPublishedNewsPost((await params).slug);

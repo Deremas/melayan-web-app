@@ -116,12 +116,7 @@ export type LeadActionState = {
   reference?: string;
   fieldErrors?: Record<string, string[]>;
 };
-export const initialLeadActionState: LeadActionState = { status: "idle" };
 
 export function formObject(formData: FormData) {
-  return Object.fromEntries(
-    Array.from(formData.entries()).filter(
-      ([key]) => !key.startsWith("$ACTION_"),
-    ),
-  );
+  return Object.fromEntries(formData.entries());
 }

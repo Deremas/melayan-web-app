@@ -31,8 +31,16 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
+.env
+.env.local
+.env.production
+.env.*.local
 .env*
 !.env.example
+
+# private PHP Resend config must never be committed
+**/melayan-resend.php
+!deployment/resend-config.example.php
 
 # vercel
 .vercel

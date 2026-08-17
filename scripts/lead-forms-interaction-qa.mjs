@@ -18,7 +18,7 @@ const report = [];
 for (const route of routes) {
   await send("Page.navigate", { url: `http://localhost:3001${route}` });
   await pause(1_000);
-  await evaluate("document.querySelector('form:has(input[name=submissionKey])')?.requestSubmit()");
+  await evaluate("document.querySelector('form')?.requestSubmit()");
   await pause(100);
   const before = await evaluate(`({ path: location.pathname, search: location.search, invalidFields: document.querySelectorAll('[aria-invalid="true"]').length, fullNameError: document.querySelector('#fullName-error')?.textContent ?? null })`);
   await evaluate(`document.querySelector('[name="fullName"]')?.focus()`);

@@ -1,10 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "export",
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
+  },
   experimental: {
     webpackMemoryOptimizations: true,
   },
-
-  output: "standalone",
 };
 
 export default nextConfig;

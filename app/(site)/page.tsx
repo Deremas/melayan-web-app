@@ -13,7 +13,6 @@ import { StatisticsBand } from "@/components/sections/home/statistics-band";
 import { getHomepageContent } from "@/lib/queries/homepage";
 import { getPageMetadata } from "@/lib/queries/metadata";
 
-export const dynamic = "force-dynamic";
 
 const fallbackMetadata: Metadata = {
   title: "Manufacturing, Agro Processing & Nova Water Ethiopia",

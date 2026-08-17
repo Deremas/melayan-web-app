@@ -9,7 +9,6 @@ import { StatisticsBand } from "@/components/sections/home/statistics-band";
 import { getAboutPageContent } from "@/lib/queries/public-pages";
 import { getPageMetadata } from "@/lib/queries/metadata";
 
-export const dynamic = "force-dynamic";
 
 const fallbackMetadata: Metadata = {
   title: "About Melayan Manufacturing Businesses in Ethiopia",

@@ -1,0 +1,8 @@
+# ErrorDocument 404 /404.html
+
+# After uploading the static export, add the line above to the domain
+# .htaccess if a 404 document is not already configured.
+# Do not delete unrelated SSL, PHP, or security rules.
+# Remove leftover Passenger/Node directives if they remain:
+# PassengerAppRoot, PassengerBaseURI, PassengerNodejs,
+# PassengerAppType, PassengerStartupFile

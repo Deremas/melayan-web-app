@@ -1,10 +1,10 @@
 import "server-only";
 
 import { aboutPageContent } from "@/lib/content/public-pages";
-import { publicEnv } from "@/lib/env";
+import { siteOrigin } from "@/lib/site";
 
 export async function getSiteStructuredData() {
-  const origin = new URL(publicEnv.NEXT_PUBLIC_SITE_URL).origin;
+  const origin = siteOrigin();
   const organizations = aboutPageContent.companies.map((company) => ({
     "@type": "Organization",
     "@id": `${origin}/#organization-${company.slug}`,
@@ -39,7 +39,7 @@ export function productStructuredData(product: {
   sizeText?: string;
   unit?: string;
 }) {
-  const origin = new URL(publicEnv.NEXT_PUBLIC_SITE_URL).origin;
+  const origin = siteOrigin();
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -78,7 +78,7 @@ export function articleStructuredData(post: {
   image?: string;
   publishedAt?: string;
 }) {
-  const origin = new URL(publicEnv.NEXT_PUBLIC_SITE_URL).origin;
+  const origin = siteOrigin();
   return {
     "@context": "https://schema.org",
     "@type": "Article",

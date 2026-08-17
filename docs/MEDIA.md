@@ -1,6 +1,6 @@
 # Media and public documents
 
-Public assets live beneath `public/`. Components render images with `next/image`. There is no media database table; reference approved paths directly from `lib/content`.
+Public assets live beneath `public/`. Components render images with `next/image`. Reference approved paths directly from `lib/content`.
 
 Until final Melayan/Nova photography is supplied, use no more than five essential public photographs across the website. Prefer reuse with intentional crops over filler galleries. Optimize WebP/AVIF output and retain originals outside the application repository.
 

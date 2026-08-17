@@ -77,7 +77,7 @@ export function LeadFormSection({
                     aria-hidden
                     className="mt-0.5 size-4 shrink-0 text-water"
                   />
-                  Your request is recorded securely
+                  Your request is emailed for review
                 </li>
                 <li className="flex gap-3 border-b border-border py-4">
                   <Clock3

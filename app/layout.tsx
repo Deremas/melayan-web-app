@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { publicEnv } from "@/lib/env";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(publicEnv.NEXT_PUBLIC_SITE_URL),
+  metadataBase: new URL(siteConfig.url),
   title: {
     default: "Melayan | Manufacturing, Agro Processing & Nova Water Ethiopia",
     template: "%s | Melayan",

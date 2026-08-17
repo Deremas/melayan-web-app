@@ -1,6 +1,6 @@
 # SEO and discovery
 
-Public metadata follows the Next.js App Router metadata conventions and is generated on the server from typed content modules and page fallbacks.
+Public metadata follows the Next.js App Router metadata conventions and is generated at build time from typed content modules and page fallbacks.
 
 Canonical URLs, Open Graph, Twitter cards, robots, sitemap, and structured data are produced without client-side content fetching.
 

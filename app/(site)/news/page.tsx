@@ -8,7 +8,6 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { getPageMetadata } from "@/lib/queries/metadata";
 import { getPublishedNews } from "@/lib/queries/news";
 
-export const dynamic = "force-dynamic";
 const fallbackMetadata: Metadata = { title: "News", description: "News and updates from the Melayan businesses." };
 export function generateMetadata() { return getPageMetadata("/news", fallbackMetadata); }
 

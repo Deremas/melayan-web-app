@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import type { Metadata } from "next";
 
 import { LeadPage } from "@/components/leads/lead-page";
@@ -22,10 +21,10 @@ export default async function Page() {
       title="Contact Melayan"
       description="Choose the business area and send us a message."
       asideTitle="A direct contact line."
-      asideBody="Your message is saved securely and emailed with the business context you select."
+      asideBody="Your message is emailed with the business context you select."
       contactDetails={contactDetails}
     >
-      <PublicLeadForm kind="contact" submissionKey={randomUUID()} />
+      <PublicLeadForm kind="contact" />
     </LeadPage>
   );
 }

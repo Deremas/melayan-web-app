@@ -7,7 +7,6 @@ import { CompanyArchitecture } from "@/components/business/company-architecture"
 import { getBusinessesPageContent } from "@/lib/queries/public-pages";
 import { getPageMetadata } from "@/lib/queries/metadata";
 
-export const dynamic = "force-dynamic";
 
 const fallbackMetadata: Metadata = {
   title: "Melayan Businesses in Ethiopia",

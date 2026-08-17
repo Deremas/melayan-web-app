@@ -10,7 +10,7 @@ Official legal names remain distinct and editable in `lib/content`:
 
 Content is published only when supplied or verified. Unknown history, processes, product specifications, quality claims, contact details, and legal relationships remain unpublished. Comparative Nova claims remain drafts pending approval.
 
-Public content is typed TypeScript under `lib/content/` and exposed to pages through `lib/queries/`. There is no website database or Admin CMS.
+Public content is typed TypeScript under `lib/content/` and exposed to pages through `lib/queries/`. Edit those modules to change the public site. Do not add an admin panel, CMS, or database.
 
 The recycling / resource recovery relationship and publication status remain explicitly pending. Generated homepage images are conceptual and visibly marked for replacement.
 

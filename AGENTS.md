@@ -8,26 +8,25 @@ This is NOT only a Nova Water website. Visitors must be able to select the busin
 
 ## Required Stack
 
-- Next.js App Router
+- Next.js App Router (`output: "export"`)
 - TypeScript
 - NO `src` directory
-- Server Components / SSR by default
+- Server Components at build time; Client Components only for interaction
 - Tailwind CSS
 - shadcn/ui
 - lucide-react
 - Zod
-- React Hook Form where useful
-- Email delivery (Resend) for public form submissions
+- Public forms post to PHP (`/contact.php`) for Resend email delivery
 
-Do not introduce an ORM or database unless explicitly requested.
+Do not introduce an admin panel, CMS, ORM, database, authentication, or Nova ERP connection.
 
 ## Folder Rule
 
-Never create a `/src` directory. Use `app/`, `components/`, `lib/`, `types/`, and `public/`.
+Never create a `/src` directory. Use `app/`, `components/`, `lib/`, and `public/`.
 
 ## Rendering
 
-Use Server Components by default. Primary public content must be server-rendered. Use Client Components only for genuine browser interaction. Do not fetch basic page content through `useEffect`.
+Use Server Components by default. Primary public content must be generated at build time. Use Client Components only for genuine browser interaction. Do not fetch basic page content through `useEffect`.
 
 ## Content
 
@@ -53,19 +52,19 @@ The official documents currently use `MELAYAN MANUFACTURING PLC`. Company displa
 
 Do not publish the claims “First to introduce 5L, 7L and 10L packaging sizes to Ethiopia” or “Largest manufacturer of jar water in Ethiopia” as verified. Store them only as draft claims requiring approval.
 
-## Website / ERP Boundary
+## Website boundary
 
-The public website must not access the Nova ERP database directly. Future integration must use authenticated APIs.
+The public website is a static export. It must not connect to Nova ERP, an application database, or an admin backend.
 
 ## Code Quality
 
 - Strict TypeScript
-- Zod server validation
+- Zod validation for content modules and public forms
 - Reusable components; no giant page components or duplicated business templates
 - Accessibility and semantic HTML
 - Loading, error, and empty states
 - Responsive images and proper metadata
-- Idempotent public submissions via Resend idempotency keys
+- Form submissions use Resend idempotency keys in the PHP handler
 
 ## Definition of Done
 

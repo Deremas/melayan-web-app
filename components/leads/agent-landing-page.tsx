@@ -20,7 +20,7 @@ export function AgentLandingPage({ contactDetails, children }: { contactDetails:
             <div>
               <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-water">Agency applications</p>
               <h2 className="mt-4 text-4xl font-semibold leading-[1.04] tracking-[-0.045em] sm:text-5xl">Start with your market and experience.</h2>
-              <p className="mt-5 max-w-xl leading-7 text-text-secondary">This is an application for review, not automatic appointment or ERP registration.</p>
+              <p className="mt-5 max-w-xl leading-7 text-text-secondary">This is an application for review, not an automatic appointment.</p>
             </div>
             <ol className="grid border-t border-border sm:grid-cols-3">
               {applicationDetails.map((item, index) => {

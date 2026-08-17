@@ -3,10 +3,10 @@ import "server-only";
 import type { Metadata } from "next";
 
 import { getProductDetail } from "@/lib/content/nova";
-import { publicEnv } from "@/lib/env";
+import { absoluteUrl } from "@/lib/site";
 
 const siteName = "Melayan";
-const defaultShareImage = "/opengraph-image";
+const defaultShareImage = "/opengraph-image.png";
 
 type SeoInput = {
   title: string;
@@ -20,10 +20,6 @@ type SeoInput = {
   publishedTime?: string;
   modifiedTime?: string;
 };
-
-function absoluteUrl(pathOrUrl: string) {
-  return new URL(pathOrUrl, publicEnv.NEXT_PUBLIC_SITE_URL).toString();
-}
 
 export function createPublicMetadata(input: SeoInput): Metadata {
   const canonical = input.canonical

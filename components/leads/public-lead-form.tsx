@@ -1,36 +1,25 @@
 "use client";
 
 import { LoaderCircle, Send } from "lucide-react";
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
-import {
-  submitAgentApplication,
-  submitContact,
-  submitCorporateSupply,
-  submitQuote,
-} from "@/app/(site)/lead-actions";
 import { LeadSuccess } from "@/components/leads/lead-page";
 import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/lib/site";
 import {
   agentSchema,
   businessChoices,
   contactSchema,
   corporateSupplySchema,
   formObject,
-  initialLeadActionState,
   interests,
   MAX_MESSAGE_CHARS,
   quoteSchema,
+  type LeadActionState,
 } from "@/lib/validation/leads";
 
 type Kind = "contact" | "quote" | "agent" | "corporate";
 type Errors = Record<string, string[]>;
-const actions = {
-  contact: submitContact,
-  quote: submitQuote,
-  agent: submitAgentApplication,
-  corporate: submitCorporateSupply,
-};
 const schemas = {
   contact: contactSchema,
   quote: quoteSchema,
@@ -194,30 +183,14 @@ function Textarea({
   );
 }
 
-export function PublicLeadForm({
-  kind,
-  submissionKey,
-}: {
-  kind: Kind;
-  submissionKey: string;
-}) {
-  const [state, formAction, pending] = useActionState(
-    actions[kind],
-    initialLeadActionState,
-  );
+export function PublicLeadForm({ kind }: { kind: Kind }) {
+  const [state, setState] = useState<LeadActionState>({ status: "idle" });
+  const [pending, setPending] = useState(false);
   const [clientErrors, setClientErrors] = useState<Errors>({});
   const [editedFields, setEditedFields] = useState<Set<string>>(
     () => new Set(),
   );
   const [interest, setInterest] = useState("");
-  const previousState = useRef(state);
-
-  useEffect(() => {
-    if (previousState.current !== state) {
-      previousState.current = state;
-      setEditedFields(new Set());
-    }
-  }, [state]);
 
   if (state.status === "success" && state.reference)
     return (
@@ -235,7 +208,6 @@ export function PublicLeadForm({
 
   return (
     <form
-      action={formAction}
       className="min-w-0 border border-border bg-surface"
       noValidate
       onChange={(event) => {
@@ -252,14 +224,59 @@ export function PublicLeadForm({
           return next;
         });
       }}
-      onSubmit={(event) => {
-        const parsed = schemas[kind].safeParse(
-          formObject(new FormData(event.currentTarget)),
-        );
+      onSubmit={async (event) => {
+        event.preventDefault();
+        const parsed = schemas[kind].safeParse({
+          ...formObject(new FormData(event.currentTarget)),
+          submissionKey: crypto.randomUUID(),
+        });
         if (!parsed.success) {
-          event.preventDefault();
           setClientErrors(parsed.error.flatten().fieldErrors as Errors);
-        } else setClientErrors({});
+          setState({
+            status: "error",
+            message: "Please correct the highlighted fields.",
+            fieldErrors: parsed.error.flatten().fieldErrors as Errors,
+          });
+          return;
+        }
+
+        setClientErrors({});
+        setPending(true);
+        setState({ status: "idle" });
+        try {
+          const response = await fetch(siteConfig.contactEndpoint, {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ kind, ...parsed.data }),
+          });
+          const result = (await response.json().catch(() => null)) as
+            | LeadActionState
+            | null;
+          if (
+            result &&
+            (result.status === "success" || result.status === "error")
+          ) {
+            setEditedFields(new Set());
+            setState(result);
+            return;
+          }
+          setState({
+            status: "error",
+            message:
+              "We could not send your request right now. Please try again shortly or email Ayubgwg@gmail.com.",
+          });
+        } catch {
+          setState({
+            status: "error",
+            message:
+              "We could not send your request right now. Please try again shortly or email Ayubgwg@gmail.com.",
+          });
+        } finally {
+          setPending(false);
+        }
       }}
     >
       <div className="border-b border-border px-5 py-5 sm:px-7">
@@ -270,7 +287,6 @@ export function PublicLeadForm({
           {formCopy[kind].title}
         </h2>
       </div>
-      <input type="hidden" name="submissionKey" value={submissionKey} />
       <div className="absolute -left-[9999px]" aria-hidden>
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
@@ -443,7 +459,7 @@ export function PublicLeadForm({
       ) : null}
       <div className="flex flex-col gap-3 border-t border-border bg-background px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
         <p className="text-xs leading-5 text-text-muted">
-          Your details will be sent securely to the contact email for review.
+          Your details will be emailed to the contact desk for review.
         </p>
         <Button
           type="submit"

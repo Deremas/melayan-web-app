@@ -4,26 +4,26 @@ A public showcase website for Melayan Manufacturing PLC, Melex PLC, and Bonanza 
 
 ## What the website includes
 
-- Server-rendered public pages built with Next.js App Router and strict TypeScript
+- Statically generated public pages built with Next.js App Router and strict TypeScript
 - Business discovery and publication-gated business detail pages
 - Nova Water and agro-processing product catalogue and product details
 - About, quality, news, legal-document, and contact content
 - Contact, quote, corporate-supply, and agent forms validated with Zod
-- Email delivery to Ayub at `Ayubgwg@gmail.com` via Resend
+- Email delivery through a small PHP endpoint that calls Resend
 - Responsive navigation, loaders, empty/error states, structured metadata, sitemap, and robots
 
-There is no Admin interface and no website database. Content changes are made in typed modules under `lib/content/`.
+All public copy lives in typed modules under `lib/content/`. Production hosting serves the `out/` static export. Node.js is not required on the server.
 
 ## Stack
 
-- Next.js 16 App Router
+- Next.js 16 App Router (`output: "export"`)
 - React 19
 - TypeScript
 - Tailwind CSS
 - shadcn/ui and Base UI primitives
 - lucide-react
 - Zod
-- Resend for enquiry email delivery
+- PHP + Resend for enquiry email delivery on cPanel
 
 ## Local setup
 
@@ -33,28 +33,29 @@ There is no Admin interface and no website database. Content changes are made in
    npm install
    ```
 
-2. Copy `.env.example` to `.env`:
-
-   ```env
-   NEXT_PUBLIC_SITE_URL=http://localhost:3000
-   ```
-
-3. Start development:
+2. Start development:
 
    ```bash
    npm run dev
    ```
 
-## Email delivery
+Page content needs no environment variables. Form email delivery is handled by `/contact.php` after a static deploy; it will not send mail from `next dev` unless that PHP endpoint is available.
 
-Public forms send enquiry details by email. Production delivery requires:
+## Production build
 
-```env
-RESEND_API_KEY=re_...
-LEAD_EMAIL_FROM=Melayan Website <website@your-verified-domain.com>
+```bash
+npm run typecheck
+npm run lint
+npm run build
 ```
 
-All public form notifications are addressed to Ayub at `Ayubgwg@gmail.com`. Resubmissions with the same `submissionKey` reuse Resend’s idempotency key.
+Upload the contents of `out/` to the cPanel document root for `melayanmanufacturing.com`. See [CPANEL_STATIC_DEPLOYMENT.md](CPANEL_STATIC_DEPLOYMENT.md).
+
+## Email delivery
+
+Public forms POST JSON to `/contact.php`. That PHP handler validates the submission and sends email through Resend. The Resend API key stays in a private file outside the web root. It must never appear in Next.js env vars, `out/`, or browser JavaScript.
+
+**Rotate the old Resend API key and use a newly generated key.** The previous key was visible during deployment/debugging and must not be reused.
 
 ## Public routes
 
@@ -78,15 +79,13 @@ Business routes without approved content remain unavailable rather than displayi
 ## Project structure
 
 ```text
-app/                 Next.js routes, layouts, actions, metadata
+app/                 Next.js routes, layouts, and metadata
 components/          Public UI and shared interaction components
 lib/content/         Typed public content source of truth
 lib/queries/         Thin content accessors used by pages
-lib/leads/           Email-only enquiry delivery
-lib/services/        Resend email integration
 lib/validation/      Zod schemas
-public/              Optimized public assets
-scripts/             QA and visual tools
+public/              Public assets and contact.php
+deployment/          PHP example config and cPanel notes
 docs/                Architecture and content documentation
 ```
 
@@ -107,7 +106,7 @@ Responsive QA targets are 320, 375, 390, 430, 768, 1024, and 1440 pixels. Public
 - Publish only supplied or verified facts.
 - Keep optional sections hidden when approved content is absent.
 - Do not invent specifications, certifications, capacities, locations, projects, or environmental claims.
-- Keep Melayan website data separate from Nova ERP data.
+- Do not add an admin panel, CMS, database, or Nova ERP connection.
 - Use a maximum of five essential photographic assets until final company photography is supplied.
 
 See [docs/CONTENT.md](docs/CONTENT.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/TODO-CONTENT.md](docs/TODO-CONTENT.md) for the current content boundary.

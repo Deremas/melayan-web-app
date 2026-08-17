@@ -1,20 +1,21 @@
 # Architecture
 
-The website uses Next.js App Router with strict TypeScript and no `src` directory. Server Components are the default; Client Components are reserved for browser interaction.
+The website uses Next.js App Router with strict TypeScript and no `src` directory. Production is a static export (`output: "export"`). Pages are generated at build time and served as files from cPanel. No Node.js runtime, admin panel, CMS, or database is part of this site.
 
-`app/(site)` contains the public showcase routes. Domain components live under `components`. Typed public content lives under `lib/content`. Thin accessors in `lib/queries` keep page imports stable.
+Server Components are the default at build time. Client Components are reserved for browser interaction.
 
-There is no website database and no Admin CMS. Content changes are code changes reviewed like any other feature.
+`app/(site)` contains the public showcase routes. Domain components live under `components`. Typed public content lives under `lib/content`. Thin accessors in `lib/queries` keep page imports stable. Content changes are code changes.
 
-Public form submissions are validated with Zod on the server and delivered by email through Resend. The website never writes enquiry data to a database and must not connect to Nova ERP directly.
+Public form submissions are validated with Zod in the browser and again in `public/contact.php`. The PHP endpoint delivers email through Resend using a private config file outside the web root.
 
 Key boundaries:
 
-- `lib/env.ts`: validated environment configuration
+- `lib/site.ts`: public site URL and contact endpoint
 - `lib/content`: typed public content source of truth
 - `lib/queries`: page-facing content accessors and metadata helpers
-- `lib/leads`: enquiry delivery
-- `lib/services/notifications`: Resend email integration
 - `lib/validation`: shared Zod schemas
+- `public/contact.php`: cPanel email handler (no secrets in the frontend)
 
-SEO-critical content renders on the server. Client-side fetching is not used for ordinary page content. Routes with insufficient approved content remain unpublished or return not found.
+SEO-critical content is generated at build time. Client-side fetching is not used for ordinary page content. Routes with insufficient approved content remain unpublished or return not found.
+
+Deployment: [CPANEL_STATIC_DEPLOYMENT.md](../CPANEL_STATIC_DEPLOYMENT.md).
