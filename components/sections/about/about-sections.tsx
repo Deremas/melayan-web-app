@@ -3,6 +3,7 @@ import { Quote } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
+import { media } from "@/lib/content/media";
 import type { AboutPageContent } from "@/lib/content/public-pages";
 
 export function AboutIntroduction({ copy }: { copy: string }) {
@@ -83,7 +84,7 @@ export function FacilityFeature() {
       <Container>
         <div className="grid overflow-hidden border border-border lg:grid-cols-12">
           <div className="relative min-h-[25rem] bg-brand lg:col-span-7 lg:min-h-[38rem]">
-            <Image src="/images/images/Jars-in-warehouse.png" alt="Finished water jars arranged in an orderly warehouse" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" unoptimized />
+            <Image src={media.jarsInWarehouse} alt="Finished water jars arranged in an orderly warehouse" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" decoding="async" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
           </div>
           <div className="flex flex-col justify-between bg-brand p-7 text-white sm:p-10 lg:col-span-5 lg:p-12">

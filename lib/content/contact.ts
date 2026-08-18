@@ -11,10 +11,14 @@ export type PublicContactDetails = {
   }>;
 };
 
+/** Inbox for contact, quote, agent, and corporate form submissions. */
+export const enquiryInboxEmail = "contact@melayanmanufacturing.com";
+
 export const publicContactDetails: PublicContactDetails[] = [
   {
     company: "Melayan Manufacturing PLC",
     address: "Sebeta, Oromia, Ethiopia - P.O. Box 4055",
+    email: enquiryInboxEmail,
     phones: [
       { label: "Telephone", value: "+251 11 366 2099" },
       { label: "Mobile", value: "+251 96 567 575" },

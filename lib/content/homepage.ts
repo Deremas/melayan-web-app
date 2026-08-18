@@ -98,6 +98,8 @@ export const homepageContent: HomepageContent = {
         "A dedicated path for approved packaging products, capabilities, and quote requests.",
       href: "/businesses/packaging",
       accent: "industry",
+      image: media.packaging,
+      imageAlt: "Image representing the packaging business",
       publicationNote: "Profile pending approved content",
     },
     {
@@ -107,6 +109,8 @@ export const homepageContent: HomepageContent = {
         "A structured home for verified projects, availability, and inquiries.",
       href: "/businesses/real-estate",
       accent: "real-estate",
+      image: media.realEstate,
+      imageAlt: "Image representing real estate and development",
       publicationNote: "Profile pending approved content",
     },
     {
@@ -116,6 +120,8 @@ export const homepageContent: HomepageContent = {
         "A direct route for transport, distribution, and partnership inquiries.",
       href: "/businesses/transportation-distribution",
       accent: "transport",
+      image: media.transportation,
+      imageAlt: "Image representing transportation and distribution",
       publicationNote: "Profile pending approved content",
     },
     {
@@ -125,6 +131,8 @@ export const homepageContent: HomepageContent = {
         "A capability area awaiting publication and legal-relationship confirmation.",
       href: "/businesses/recycling",
       accent: "recycling",
+      image: media.recycling,
+      imageAlt: "Image representing plastic recycling and resource recovery",
       publicationNote: "Publication pending confirmation",
     },
   ],

@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { LeadSuccess } from "@/components/leads/lead-page";
 import { Button } from "@/components/ui/button";
+import { enquiryInboxEmail } from "@/lib/content/contact";
 import { siteConfig } from "@/lib/site";
 import {
   agentSchema,
@@ -192,11 +193,10 @@ export function PublicLeadForm({ kind }: { kind: Kind }) {
   );
   const [interest, setInterest] = useState("");
 
-  if (state.status === "success" && state.reference)
+  if (state.status === "success")
     return (
       <LeadSuccess
-        message={state.message ?? "Thank you."}
-        reference={state.reference}
+        message={state.message ?? "Thank you. Your request has been received."}
       />
     );
   const serverErrors = Object.fromEntries(
@@ -266,13 +266,13 @@ export function PublicLeadForm({ kind }: { kind: Kind }) {
           setState({
             status: "error",
             message:
-              "We could not send your request right now. Please try again shortly or email Ayubgwg@gmail.com.",
+              `We could not send your request right now. Please try again shortly or email ${enquiryInboxEmail}.`,
           });
         } catch {
           setState({
             status: "error",
             message:
-              "We could not send your request right now. Please try again shortly or email Ayubgwg@gmail.com.",
+              `We could not send your request right now. Please try again shortly or email ${enquiryInboxEmail}.`,
           });
         } finally {
           setPending(false);

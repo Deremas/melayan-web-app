@@ -105,11 +105,11 @@ Edit the copied file on the server only:
 return [
     'resend_api_key' => 'REPLACE_ON_SERVER',
     'from_email' => 'noreply@melayanmanufacturing.com',
-    'to_email' => 'REPLACE_WITH_DESTINATION_EMAIL',
+    'to_email' => 'contact@melayanmanufacturing.com',
 ];
 ```
 
-`from_email` must use a domain verified in Resend. `to_email` is the destination inbox.
+`from_email` must use a domain verified in Resend. `to_email` is the destination inbox for contact, quote, agent, and corporate enquiries. If `to_email` is still a placeholder, `contact.php` defaults to `contact@melayanmanufacturing.com`.
 
 `contact.php` looks for:
 
@@ -122,6 +122,15 @@ $HOME/private/melayan-resend.php
 Never place `melayan-resend.php` inside `public_html` or any publicly served directory.
 
 PHP `curl` must be enabled so the handler can call `https://api.resend.com/emails`.
+
+### If the form still shows "We could not send your request right now"
+
+1. Confirm the private config file exists and is readable by PHP.
+2. Confirm `resend_api_key`, `from_email`, and `to_email` are valid.
+3. In Resend, verify the sending domain used by `from_email`.
+4. Check cPanel/PHP error logs for entries prefixed with `[melayan-contact]`.
+   The handler logs Resend HTTP failures and transport errors there.
+5. Ensure outbound HTTPS requests to `api.resend.com` are allowed by hosting/firewall policy.
 
 ## 6. Production result
 

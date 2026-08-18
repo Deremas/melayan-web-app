@@ -17,8 +17,7 @@ export function HomeHero({ hero }: { hero: HomepageContent["hero"] }) {
           src={hero.image}
           alt={hero.imageAlt}
           fill
-          loading="eager"
-          fetchPriority="high"
+          priority
           sizes="(max-width: 1024px) 100vw, 56vw"
           className="object-cover object-[center_42%] lg:object-[58%_50%]"
         />

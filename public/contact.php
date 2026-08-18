@@ -27,6 +27,8 @@ $interests = array_values(array_filter($businessChoices, static fn($value) => $v
 $corporateInterests = ['Nova Water', 'Juice', 'Carbonated Drinks', 'Other'];
 $vehicleOptions = ['Yes', 'No', 'Not currently', 'Prefer to discuss'];
 $kinds = ['contact', 'quote', 'agent', 'corporate'];
+const DEFAULT_FROM_EMAIL = 'noreply@melayanmanufacturing.com';
+const DEFAULT_TO_EMAIL = 'contact@melayanmanufacturing.com';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     json_response(405, [
@@ -170,7 +172,13 @@ function load_resend_config(): ?array
         $apiKey = trim((string) ($config['resend_api_key'] ?? ''));
         $from = trim((string) ($config['from_email'] ?? ''));
         $to = trim((string) ($config['to_email'] ?? ''));
-        if ($apiKey === '' || str_contains($apiKey, 'REPLACE') || $from === '' || $to === '' || str_contains($to, 'REPLACE')) {
+        if ($from === '' || str_contains($from, 'REPLACE')) {
+            $from = DEFAULT_FROM_EMAIL;
+        }
+        if ($to === '' || str_contains($to, 'REPLACE')) {
+            $to = DEFAULT_TO_EMAIL;
+        }
+        if ($apiKey === '' || str_contains($apiKey, 'REPLACE')) {
             return null;
         }
         return [
@@ -413,6 +421,11 @@ function reference_for(string $submissionKey): string
     return 'MLY-' . strtoupper(substr(str_replace('-', '', $submissionKey), 0, 8));
 }
 
+function log_contact_error(string $message): void
+{
+    error_log('[melayan-contact] ' . $message);
+}
+
 function send_resend_email(array $config, string $kind, array $data, string $reference): bool
 {
     $labels = [
@@ -465,24 +478,68 @@ function send_resend_email(array $config, string $kind, array $data, string $ref
         'text' => implode("\n", $lines),
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
-    $ch = curl_init('https://api.resend.com/emails');
-    if ($ch === false) {
+    $headers = [
+        'Authorization: Bearer ' . $config['resend_api_key'],
+        'Content-Type: application/json',
+        'Idempotency-Key: melayan-lead-' . $data['submissionKey'],
+        'User-Agent: melayan-web/1.0',
+    ];
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init('https://api.resend.com/emails');
+        if ($ch === false) {
+            log_contact_error('curl_init failed');
+            return false;
+        }
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_POSTFIELDS => $body,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 20,
+        ]);
+        $responseBody = curl_exec($ch);
+        if ($responseBody === false) {
+            log_contact_error('curl_exec failed: ' . curl_error($ch));
+            curl_close($ch);
+            return false;
+        }
+        $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        if ($status < 200 || $status >= 300) {
+            log_contact_error('Resend HTTP ' . $status . ' body=' . substr((string) $responseBody, 0, 400));
+            return false;
+        }
+        return true;
+    }
+
+    if (!ini_get('allow_url_fopen')) {
+        log_contact_error('curl missing and allow_url_fopen disabled');
         return false;
     }
-    curl_setopt_array($ch, [
-        CURLOPT_POST => true,
-        CURLOPT_HTTPHEADER => [
-            'Authorization: Bearer ' . $config['resend_api_key'],
-            'Content-Type: application/json',
-            'Idempotency-Key: melayan-lead-' . $data['submissionKey'],
-            'User-Agent: melayan-web/1.0',
+
+    $context = stream_context_create([
+        'http' => [
+            'method' => 'POST',
+            'header' => implode("\r\n", $headers),
+            'content' => $body,
+            'timeout' => 20,
+            'ignore_errors' => true,
         ],
-        CURLOPT_POSTFIELDS => $body,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 20,
     ]);
-    curl_exec($ch);
-    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-    return $status >= 200 && $status < 300;
+    $responseBody = @file_get_contents('https://api.resend.com/emails', false, $context);
+    $status = 0;
+    if (isset($http_response_header) && is_array($http_response_header)) {
+        foreach ($http_response_header as $line) {
+            if (preg_match('/^HTTP\/\S+\s+(\d+)/', $line, $matches)) {
+                $status = (int) $matches[1];
+                break;
+            }
+        }
+    }
+    if ($status < 200 || $status >= 300) {
+        log_contact_error('Resend stream HTTP ' . $status . ' body=' . substr((string) $responseBody, 0, 400));
+        return false;
+    }
+    return true;
 }

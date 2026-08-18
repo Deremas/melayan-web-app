@@ -4,6 +4,7 @@ import { CheckCircle2, Gauge, ScanSearch } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { CtaLink } from "@/components/ui/cta-link";
+import { media } from "@/lib/content/media";
 
 const principles = [
   { title: "Clear product information", description: "Straightforward product and process information without unsupported claims.", icon: ScanSearch },
@@ -17,7 +18,7 @@ export function QualityFeature() {
       <Container>
         <div className="grid items-stretch lg:grid-cols-12">
           <div className="relative min-h-[26rem] overflow-hidden bg-brand lg:col-span-7 lg:min-h-[43rem]">
-            <Image src="/images/images/nova-qc-test.png" alt="Water quality testing station with meters and clear samples" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" unoptimized />
+            <Image src={media.novaQcTest} alt="Water quality testing station with meters and clear samples" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" decoding="async" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
           </div>
           <div className="bg-brand p-7 text-brand-foreground sm:p-10 lg:col-span-5 lg:p-12">

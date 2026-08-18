@@ -2,7 +2,7 @@
 
 Public assets live beneath `public/`. Components render images with `next/image`. Reference approved paths directly from `lib/content`.
 
-Until final Melayan/Nova photography is supplied, use no more than five essential public photographs across the website. Prefer reuse with intentional crops over filler galleries. Optimize WebP/AVIF output and retain originals outside the application repository.
+Until final Melayan/Nova photography is supplied, use no more than five essential public photographs across the website. Prefer reuse with intentional crops over filler galleries. Keep public photography as optimized WebP and retain PNG/JPEG originals outside the application repository.
 
 To add approved photography:
 

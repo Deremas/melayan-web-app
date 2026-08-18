@@ -239,10 +239,8 @@ function ContactDetails({ details }: { details: PublicContactDetails[] }) {
 
 export function LeadSuccess({
   message,
-  reference,
 }: {
   message: string;
-  reference: string;
 }) {
   return (
     <div
@@ -255,10 +253,7 @@ export function LeadSuccess({
       </p>
       <h2 className="mt-3 text-3xl font-semibold tracking-tight">{message}</h2>
       <p className="mt-5 text-sm text-text-secondary">
-        Keep this reference if you need to follow up.
-      </p>
-      <p className="mt-2 w-fit border border-success/30 bg-surface px-3 py-2 font-mono text-sm font-semibold tracking-[0.08em] text-success">
-        {reference}
+        We will review your message and reply using the contact details you provided.
       </p>
     </div>
   );
