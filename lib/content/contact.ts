@@ -19,18 +19,15 @@ export const publicContactDetails: PublicContactDetails[] = [
     company: "Melayan Manufacturing PLC",
     address: "Sebeta, Oromia, Ethiopia - P.O. Box 4055",
     email: enquiryInboxEmail,
-    phones: [
-      { label: "Telephone", value: "+251 11 366 2099" },
-      { label: "Mobile", value: "+251 96 567 575" },
-    ],
+    phones: [{ label: "Telephone", value: "+251 11 366 2099" }],
     contacts: [
       {
-        name: "Ayub",
+        name: "Nova Water",
         phones: [
-          { label: "Mobile", value: "+251 91 151 3620" },
-          { label: "Mobile", value: "+251 91 121 7724" },
+          { label: "Mobile", value: "+251 965 567 575" },
+          { label: "Hotline", value: "7077" },
         ],
-        email: "Ayubgwg@gmail.com",
+        email: "nova@melayanmanufacturing.com",
       },
     ],
   },

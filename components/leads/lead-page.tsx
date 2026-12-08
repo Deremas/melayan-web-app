@@ -15,6 +15,25 @@ import type { PublicContactDetails } from "@/lib/queries/contact";
 
 const phoneHref = (value: string) => `tel:${value.replace(/[^+\d]/g, "")}`;
 
+function ContactPhone({ label, value }: { label: string; value: string }) {
+  return (
+    <li>
+      <a
+        className="flex min-h-11 items-center gap-3 py-1 text-text-secondary hover:text-brand"
+        href={phoneHref(value)}
+      >
+        <Phone aria-hidden className="size-4 shrink-0 text-water" />
+        <span>
+          <span className="block font-medium text-foreground">{label}</span>
+          <span className="underline decoration-brand/40 underline-offset-4">
+            {value}
+          </span>
+        </span>
+      </a>
+    </li>
+  );
+}
+
 type LeadPageProps = {
   title: string;
   description: string;
@@ -132,26 +151,11 @@ function ContactDetails({ details }: { details: PublicContactDetails[] }) {
                 </li>
               ) : null}
               {contact.phones?.map((phone) => (
-                <li
-                  className="flex gap-3"
+                <ContactPhone
                   key={`${phone.label}-${phone.value}`}
-                >
-                  <Phone
-                    aria-hidden
-                    className="mt-1 size-4 shrink-0 text-water"
-                  />
-                  <span>
-                    <span className="block font-medium text-foreground">
-                      {phone.label}
-                    </span>
-                    <a
-                      className="break-all underline underline-offset-4"
-                      href={phoneHref(phone.value)}
-                    >
-                      {phone.value}
-                    </a>
-                  </span>
-                </li>
+                  label={phone.label}
+                  value={phone.value}
+                />
               ))}
               {contact.email ? (
                 <li className="flex gap-3">
@@ -192,26 +196,11 @@ function ContactDetails({ details }: { details: PublicContactDetails[] }) {
                 <h3 className="text-sm font-semibold">{person.name}</h3>
                 <ul className="mt-3 space-y-3 text-sm leading-6 text-text-secondary">
                   {person.phones?.map((phone) => (
-                    <li
-                      className="flex gap-3"
+                    <ContactPhone
                       key={`${person.name}-${phone.value}`}
-                    >
-                      <Phone
-                        aria-hidden
-                        className="mt-1 size-4 shrink-0 text-water"
-                      />
-                      <span>
-                        <span className="block font-medium text-foreground">
-                          {phone.label}
-                        </span>
-                        <a
-                          className="break-all underline underline-offset-4"
-                          href={phoneHref(phone.value)}
-                        >
-                          {phone.value}
-                        </a>
-                      </span>
-                    </li>
+                      label={phone.label}
+                      value={phone.value}
+                    />
                   ))}
                   {person.email ? (
                     <li className="flex gap-3">
